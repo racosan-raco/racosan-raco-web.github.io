@@ -1,0 +1,26 @@
+[
+  {
+    "id": "world-history-quiz",
+    "title": "WORLD HISTORY QUIZ",
+    "titleJa": "世界史クイズ",
+    "category": "games",
+    "genre": "education",
+    "description": "画像を使った世界史学習クイズゲーム。",
+    "thumbnail": "assets/images/games/world-history.jpg",
+    "status": "published",
+    "technologies": ["JavaScript", "HTML", "CSS"],
+    "createdAt": "2026-12-15",
+    "playUrl": "",
+    "githubUrl": "",
+    "detailUrl": "works/world-history-quiz.html",
+    "featured": true,
+
+    "sample": true,
+    "overview": "【サンプル】作品の概要をここに記入します。どんな作品か、遊び方・使い方を2〜4文で説明します。",
+    "purpose": "【サンプル】なぜこの作品を作ったのか、解決したい課題や作りたかった体験を記入します。",
+    "features": ["【サンプル】主な機能その1", "【サンプル】主な機能その2", "【サンプル】主な機能その3"],
+    "screenshots": [],
+    "highlights": ["【サンプル】実装で工夫した点を記入します。"],
+    "roadmap": ["【サンプル】今後の改善予定を記入します。"]
+  }
+]

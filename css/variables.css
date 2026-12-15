@@ -1,0 +1,52 @@
+/* ==========================================================================
+   variables.css — デザイントークンの一元管理
+   色・余白・角丸などはここだけを編集すれば全ページに反映されます。
+   ========================================================================== */
+:root {
+  /* Color palette (設計書 2-2) */
+  --color-bg:        #111827;  /* メイン背景 */
+  --color-bg-sub:    #172033;  /* サブ背景 */
+  --color-card:      #1E293B;  /* カード背景 */
+  --color-border:    #334155;  /* ボーダー */
+  --color-text:      #F8FAFC;  /* メイン文字 */
+  --color-text-sub:  #94A3B8;  /* サブ文字 */
+  --color-accent-1:  #38BDF8;  /* アクセント1 (cyan) */
+  --color-accent-2:  #A78BFA;  /* アクセント2 (violet) */
+
+  /* Derived (ステータス色などの派生色) */
+  --color-success:   #4ADE80;
+  --color-warning:   #FBBF24;
+  --color-accent-gradient: linear-gradient(120deg, var(--color-accent-1), var(--color-accent-2));
+  --color-overlay:   rgba(17, 24, 39, .72);
+
+  /* Typography */
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Spacing scale */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* Layout */
+  --content-max: 1200px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --header-h: 68px;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+
+  /* Effects */
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, .6);
+  --shadow-hover: 0 22px 44px -14px rgba(56, 189, 248, .28), 0 10px 24px -10px rgba(0, 0, 0, .7);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .18s;
+  --t-base: .32s;
+}

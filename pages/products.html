@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRODUCTS ／ 制作物 — DIGITAL PLAYGROUND</title>
+  <meta name="description" content="ゲーム・Webアプリケーション・実験作品など、制作した作品の一覧です。カテゴリとジャンルで絞り込めます。">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/gallery.css">
+</head>
+<body data-page="products" data-root="../">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+  <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">01 / PRODUCTS</p>
+          <h1 class="page-hero__title">PRODUCTS</h1>
+          <p class="page-hero__sub">制作物の一覧。ゲーム・Webアプリケーション・実験作品を、カテゴリとジャンルで絞り込めます。</p>
+        </div>
+      </section>
+      <section class="gallery">
+        <div class="container">
+          <div class="gallery-tools">
+            <div class="filter-groups">
+              <div class="filter-group"><span class="filter-label">CATEGORY</span><div class="filter-bar" id="cat-bar" role="group" aria-label="カテゴリで絞り込み"></div></div>
+              <div class="filter-group" id="genre-group" hidden><span class="filter-label">GENRE</span><div class="filter-bar" id="filter-bar" role="group" aria-label="ジャンルで絞り込み"></div></div>
+            </div>
+            <p class="works-count" id="works-count" aria-live="polite"></p>
+          </div>
+          <div class="works-grid" id="works-grid" aria-live="polite"><p class="loading" style="color:var(--color-text-sub)">LOADING…</p></div>
+        </div>
+      </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <noscript><p style="padding:1rem;text-align:center;color:#94A3B8">このサイトの表示にはJavaScriptが必要です。</p></noscript>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/works.js" defer></script>
+</body>
+</html>

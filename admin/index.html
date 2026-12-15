@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ADMIN — DIGITAL PLAYGROUND</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="admin" data-root="../">
+  <header class="adm-top">
+    <div class="container adm-top__in">
+      <strong class="adm-brand">DIGITAL PLAYGROUND <span>ADMIN</span></strong>
+      <div class="adm-top__right">
+        <span id="folder-state" class="adm-folder">フォルダ未接続</span>
+        <button type="button" class="btn btn--ghost adm-sm" id="btn-folder">フォルダを選ぶ</button>
+        <a class="btn btn--ghost adm-sm" href="../index.html" target="_blank" rel="noopener">サイトを開く ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container adm-main">
+    <!-- 未接続 -->
+    <section id="gate" class="adm-card">
+      <h1 class="adm-h1">作品・記事の管理画面</h1>
+      <p>フォームに入力するだけで、作品や記事の登録・編集・削除ができます。JSON や HTML を手で編集する必要はありません。</p>
+      <ol class="adm-steps">
+        <li>下のボタンで、このサイトのフォルダ（<code>index.html</code> と <code>data</code> フォルダがある場所）を選びます。</li>
+        <li>作品や記事を登録・編集します。保存すると、フォルダ内のファイルが自動で更新されます。</li>
+        <li>画面に表示される「コミットするファイル」を、GitHub Desktop でコミット → Push します。</li>
+      </ol>
+      <p><button type="button" class="btn btn--primary" id="btn-folder-main">サイトのフォルダを選ぶ</button>
+         <button type="button" class="btn btn--ghost" id="btn-reconnect" hidden>前回のフォルダに再接続</button></p>
+      <p class="adm-note" id="gate-msg"></p>
+      <p class="adm-note">※ Chrome または Edge で開いてください（フォルダへ直接書き込む機能を使うため）。Firefox / Safari では動作しません。<br>※ この画面から行った変更はお使いのパソコンのフォルダにだけ書き込まれます。Push するまで公開サイトには反映されません。</p>
+    </section>
+
+    <!-- 接続後 -->
+    <section id="app" hidden>
+      <div class="adm-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="works" aria-selected="true">WORKS <small>作品</small></button>
+        <button type="button" role="tab" data-tab="posts" aria-selected="false">BLOG <small>記事</small></button>
+      </div>
+
+      <!-- 一覧 -->
+      <div id="view-list">
+        <div class="adm-bar">
+          <p class="adm-count" id="list-count"></p>
+          <button type="button" class="btn btn--primary adm-sm" id="btn-new">＋ 新規登録</button>
+        </div>
+        <ul class="adm-list" id="item-list"></ul>
+      </div>
+
+      <!-- 作品フォーム -->
+      <div id="view-work" hidden>
+        <form id="work-form" class="adm-card" novalidate>
+          <div class="adm-form-head"><h2 id="work-form-title">作品を登録</h2><button type="button" class="btn btn--ghost adm-sm" data-back>← 一覧へ戻る</button></div>
+          <p class="adm-note adm-sample-note" id="work-sample-note" hidden>これはサンプルデータです。内容を書き換えて保存すると、実作品として扱われます（SAMPLEバッジが外れます）。</p>
+          <ul class="adm-errors" id="work-errors" hidden></ul>
+
+          <fieldset><legend>基本情報</legend>
+            <div class="adm-grid">
+              <label class="fld"><span>英語タイトル<em>必須</em></span><input id="w-title" maxlength="60" placeholder="WORLD HISTORY QUIZ"></label>
+              <label class="fld"><span>日本語タイトル<em>必須</em></span><input id="w-titleJa" maxlength="60" placeholder="世界史クイズ"></label>
+              <label class="fld"><span>作品ID<em>必須</em></span><input id="w-id" maxlength="60" placeholder="world-history-quiz" autocapitalize="off"><small>半角英小文字・数字・ハイフン。URLとファイル名になります（登録後は変更できません）。</small></label>
+              <label class="fld"><span>公開日<em>必須</em></span><input id="w-createdAt" type="date"></label>
+              <label class="fld"><span>カテゴリ<em>必須</em></span><select id="w-category"></select></label>
+              <label class="fld"><span>ジャンル<em>必須</em></span><select id="w-genre"></select></label>
+              <label class="fld"><span>公開ステータス<em>必須</em></span><select id="w-status"></select></label>
+              <label class="fld fld--check"><input id="w-featured" type="checkbox"><span>HOMEの「おすすめ作品」に表示する（最大3件）</span></label>
+            </div>
+            <label class="fld"><span>一覧用の短い説明<em>必須</em></span><input id="w-description" maxlength="100" placeholder="画像を使った世界史学習クイズゲーム。"><small>カードに表示される1〜2文（100字以内）。</small></label>
+            <label class="fld"><span>使用技術</span><input id="w-technologies" placeholder="JavaScript, HTML, CSS"><small>カンマ区切り。実際に使った技術だけ書いてください。</small></label>
+          </fieldset>
+
+          <fieldset><legend>リンク</legend>
+            <label class="fld"><span>YouTube動画URL</span><input id="w-youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=… または https://youtu.be/…"><small>貼ると、詳細ページに動画が埋め込まれます（クリックで再生）。空なら動画欄は表示されません。</small></label>
+            <div class="adm-grid">
+              <label class="fld"><span>プレイ・利用URL</span><input id="w-playUrl" type="url" placeholder="https://…"><small>空ならボタンは表示されません。</small></label>
+              <label class="fld"><span>GitHubソースコードURL</span><input id="w-githubUrl" type="url" placeholder="https://github.com/…"><small>空ならボタンは表示されません。</small></label>
+            </div>
+          </fieldset>
+
+          <fieldset><legend>画像</legend>
+            <p class="adm-note">どんなサイズの画像でも選べます。16:9に切り抜き、WebPへ自動変換して <code>assets/images/</code> に保存します。</p>
+            <div class="adm-grid">
+              <div class="fld"><span>サムネイル（一覧用）</span><div class="adm-img"><img id="w-thumb-prev" alt="" hidden><div class="adm-img__ctl"><input id="w-thumb" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button type="button" class="adm-link" id="w-thumb-clear">画像を外す</button></div></div><small>推奨 1200×675。未設定なら「NO IMAGE」画像が表示されます。</small></div>
+              <div class="fld"><span>詳細ページのメイン画像（任意）</span><div class="adm-img"><img id="w-main-prev" alt="" hidden><div class="adm-img__ctl"><input id="w-main" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button type="button" class="adm-link" id="w-main-clear">画像を外す</button></div></div><small>未設定ならサムネイルを使います。推奨 1920×1080。</small></div>
+            </div>
+            <div class="fld"><span>スクリーンショット（任意・複数可）</span><input id="w-shots" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><ul class="adm-shots" id="w-shot-list"></ul></div>
+          </fieldset>
+
+          <fieldset><legend>詳細ページの内容 <small>（空欄の項目は詳細ページに表示されません）</small></legend>
+            <label class="fld"><span>作品概要</span><textarea id="w-overview" rows="4"></textarea></label>
+            <label class="fld"><span>制作目的</span><textarea id="w-purpose" rows="3"></textarea></label>
+            <label class="fld"><span>主な機能</span><textarea id="w-features" rows="4"></textarea><small>1行に1項目で書きます。</small></label>
+            <label class="fld"><span>制作上の工夫</span><textarea id="w-highlights" rows="4"></textarea><small>1行に1項目。</small></label>
+            <label class="fld"><span>今後の改善予定</span><textarea id="w-roadmap" rows="3"></textarea><small>1行に1項目。</small></label>
+          </fieldset>
+
+          <div class="adm-actions"><button type="submit" class="btn btn--primary" id="work-save">保存する</button><button type="button" class="btn btn--ghost" data-back>キャンセル</button></div>
+        </form>
+      </div>
+
+      <!-- 記事フォーム -->
+      <div id="view-post" hidden>
+        <form id="post-form" class="adm-card" novalidate>
+          <div class="adm-form-head"><h2 id="post-form-title">記事を登録</h2><button type="button" class="btn btn--ghost adm-sm" data-back>← 一覧へ戻る</button></div>
+          <p class="adm-note adm-sample-note" id="post-sample-note" hidden>これはサンプル記事です。書き換えて保存すると、実際の記事として扱われます。</p>
+          <ul class="adm-errors" id="post-errors" hidden></ul>
+          <fieldset><legend>記事情報</legend>
+            <div class="adm-grid">
+              <label class="fld"><span>タイトル<em>必須</em></span><input id="p-title" maxlength="80"></label>
+              <label class="fld"><span>投稿日<em>必須</em></span><input id="p-date" type="date"></label>
+              <label class="fld"><span>記事ID<em>必須</em></span><input id="p-id" maxlength="60" placeholder="20261215" autocapitalize="off"><small>投稿日から自動入力されます（例: 20261215）。同じ日に複数書くと 20261215-2 のようになります。登録後は変更できません。</small></label>
+            </div>
+            <label class="fld"><span>概要<em>必須</em></span><input id="p-summary" maxlength="140"><small>一覧に表示される要約（140字以内）。</small></label>
+            <div class="fld"><span>サムネイル / 記事トップ画像</span><div class="adm-img"><img id="p-thumb-prev" alt="" hidden><div class="adm-img__ctl"><input id="p-thumb" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button type="button" class="adm-link" id="p-thumb-clear">画像を外す</button></div></div></div>
+          </fieldset>
+          <fieldset><legend>本文</legend>
+            <details class="adm-help"><summary>書き方（かんたん記法）</summary>
+<pre>## 大見出し
+### 小見出し
+空行で段落が分かれます。**太字** や `コード` も使えます。
+- 箇条書き
+> 引用
+[リンク文字](https://example.com)
+<a href="https://example.com">リンク文字</a>
+https://example.com （URLだけでもリンクになります）
+```
+コードブロック
+```</pre></details>
+            <div class="adm-editor">
+              <div>
+                <textarea id="p-body" rows="16" spellcheck="false"></textarea>
+                <p class="adm-tools"><button type="button" class="btn btn--ghost adm-sm" id="p-insert-link">🔗 リンクを挿入…</button> <button type="button" class="btn btn--ghost adm-sm" id="p-insert-img">🖼 画像を挿入…</button><input id="p-body-img" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></p>
+              </div>
+              <div><p class="adm-note">プレビュー</p><div class="article__body adm-preview" id="p-preview"></div></div>
+            </div>
+          </fieldset>
+          <div class="adm-actions"><button type="submit" class="btn btn--primary" id="post-save">保存する</button><button type="button" class="btn btn--ghost" data-back>キャンセル</button></div>
+        </form>
+      </div>
+
+      <!-- 変更ファイル -->
+      <section id="changes" class="adm-card adm-changes" hidden aria-live="polite">
+        <h2>📦 GitHub にコミットするファイル</h2>
+        <p class="adm-note">以下のファイルが、この画面によって追加・変更・削除されました。<strong>すべて</strong>をコミットしてください。</p>
+        <ul class="adm-files" id="change-list"></ul>
+        <div class="adm-commit"><span>コミットメッセージ案</span><input id="commit-msg" readonly><button type="button" class="btn btn--ghost adm-sm" id="btn-copy-msg">コピー</button></div>
+        <ol class="adm-steps">
+          <li><strong>GitHub Desktop</strong> を開く（左上のリポジトリがこのサイトのものか確認）。</li>
+          <li>左の <strong>Changes</strong> に上記ファイルが並びます。すべてチェックが入っていることを確認。</li>
+          <li>左下の <strong>Summary</strong> に上のメッセージを貼り付け → <strong>Commit to main</strong>。</li>
+          <li>右上の <strong>Push origin</strong> を押す。1〜2分後に公開サイトへ反映されます。</li>
+        </ol>
+        <p><button type="button" class="adm-link" id="btn-clear-changes">この一覧を閉じる（ファイルは変更されません）</button></p>
+      </section>
+    </section>
+  </main>
+  <dialog id="link-dialog" class="adm-dialog" aria-labelledby="link-dialog-title">
+    <form id="link-form" novalidate>
+      <h3 id="link-dialog-title">リンクを挿入</h3>
+      <label class="fld"><span>表示する文字</span><input id="link-text" placeholder="例: 公式サイト"></label>
+      <label class="fld"><span>リンク先URL</span><input id="link-url" placeholder="https://…"></label>
+      <p class="adm-note" id="link-err" hidden style="color:#fca5a5"></p>
+      <div class="adm-dialog__act"><button type="submit" class="btn btn--primary adm-sm">挿入</button><button type="button" class="btn btn--ghost adm-sm" id="link-cancel">キャンセル</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="adm-toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/works.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!-- 管理画面(admin/)が記事ページを生成するためのひな形です。{{...}} の部分は自動で置き換えられます。 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} — DIGITAL PLAYGROUND</title>
+  <meta name="description" content="{{SUMMARY}}">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/gallery.css">
+  <link rel="stylesheet" href="../css/detail.css">
+</head>
+<body data-page="blog" data-root="../">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+  <main id="main">
+    <article class="container article">
+      <nav class="breadcrumb" aria-label="パンくず"><a href="../index.html">HOME</a><span>/</span><a href="../pages/blog.html">BLOG</a><span>/</span><span aria-current="page">{{TITLE}}</span></nav>
+      <div class="article__meta"><time datetime="{{DATE}}">{{DATE_DOT}}</time>{{SAMPLE_BADGE}}</div>
+      <h1 class="article__title">{{TITLE}}</h1>
+      <div class="article__cover"><img src="../{{COVER}}" alt="" width="1200" height="675"></div>
+      <div class="article__body">
+{{BODY}}
+      </div>
+      <div class="article__nav"><a class="link-more" href="../pages/blog.html">BACK TO BLOG</a></div>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+  <noscript><p style="padding:1rem;text-align:center;color:#94A3B8">このサイトの表示にはJavaScriptが必要です。</p></noscript>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+</body>
+</html>

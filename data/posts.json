@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sample-post",
+    "title": "【サンプル】制作記録の書き方",
+    "date": "2026-12-15",
+    "thumbnail": "assets/images/blog/sample-post.jpg",
+    "summary": "記事一覧・記事ページの表示確認用サンプルです。実在の記事ではありません。",
+    "url": "blog/sample-post.html",
+    "sample": true
+  }
+]

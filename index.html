@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIGITAL PLAYGROUND — 想像したものを、形にする。</title>
+  <meta name="description" content="ゲーム、Webアプリケーション、学習コンテンツ。個人制作のデジタル作品を紹介するポートフォリオサイト「DIGITAL PLAYGROUND」。">
+  <meta name="theme-color" content="#111827">
+  <meta property="og:title" content="DIGITAL PLAYGROUND">
+  <meta property="og:description" content="想像したものを、デジタル作品として形にする場所。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/images/hero/hero-main.webp" imagesrcset="assets/images/hero/hero-main-sm.webp 960w, assets/images/hero/hero-main.webp 1920w" imagesizes="100vw">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home" data-root="">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero__bg">
+        <img src="assets/images/hero/hero-main.webp" srcset="assets/images/hero/hero-main-sm.webp 960w, assets/images/hero/hero-main.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
+      </picture>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow"><span>PERSONAL CREATIVE PORTFOLIO</span></p>
+        <h1 class="hero__title" id="hero-title">想像したものを、<br><em>形にする。</em></h1>
+        <p class="hero__en">Ideas into Digital Works.</p>
+        <p class="hero__lead">ゲーム、Webアプリケーション、学習コンテンツ。個人制作のデジタル作品を紹介しています。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="pages/products.html">作品を見る <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="pages/about.html">ABOUT</a>
+        </div>
+      </div>
+      <div class="container">
+        <ul class="hero__index" aria-label="コンテンツ一覧">
+          <li><a href="pages/products.html?category=games"><span class="hero__index-no">01</span><strong>GAMES</strong><small>ゲーム作品</small></a></li>
+          <li><a href="pages/products.html?category=applications"><span class="hero__index-no">02</span><strong>APPLICATIONS</strong><small>Webアプリケーション</small></a></li>
+          <li><a href="pages/products.html?category=experiments"><span class="hero__index-no">03</span><strong>EXPERIMENTS</strong><small>実験・試作品</small></a></li>
+          <li><a href="pages/blog.html"><span class="hero__index-no">04</span><strong>BLOG</strong><small>制作記録・技術記事</small></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURED WORKS -->
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / FEATURED</p>
+            <h2 class="section-title" id="featured-title">FEATURED WORKS</h2>
+            <p class="section-sub">おすすめ作品。まずはここから遊んでみてください。</p>
+          </div>
+          <a class="link-more" href="pages/products.html">ALL PRODUCTS</a>
+        </div>
+        <div class="works-grid" id="featured-grid"><p class="loading">LOADING…</p></div>
+      </div>
+    </section>
+
+    <!-- LATEST WORKS -->
+    <section class="section section--alt" id="latest" aria-labelledby="latest-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 / LATEST</p>
+            <h2 class="section-title" id="latest-title">LATEST WORKS</h2>
+            <p class="section-sub">新着作品。公開日の新しい順に表示します。</p>
+          </div>
+        </div>
+        <div class="works-grid" id="latest-grid"><p class="loading">LOADING…</p></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-home">
+        <div>
+          <p class="eyebrow">03 / ABOUT</p>
+          <h2 class="section-title" id="about-title">ABOUT</h2>
+          <p class="section-sub">制作者について</p>
+        </div>
+        <div class="about-home__body reveal">
+          <p class="about-home__statement">ここは、思いついたアイデアを<br class="pc-only">デジタル作品として形にしていく、個人制作の展示場です。</p>
+          <p class="about-home__text">ゲーム、Webアプリケーション、実験的な試作品まで。作って終わりではなく、触って体験してもらえる形で公開していきます。</p>
+          <div class="about-home__actions">
+            <a class="btn btn--ghost" href="pages/about.html">PROFILE を見る</a>
+            <a class="btn btn--ghost" href="#" data-site-link="github" hidden>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPMENT LOG -->
+    <section class="section section--alt" id="log" aria-labelledby="log-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 / DEVELOPMENT LOG</p>
+            <h2 class="section-title" id="log-title">DEVELOPMENT LOG</h2>
+            <p class="section-sub">最近の制作記録。</p>
+          </div>
+          <a class="link-more" href="pages/blog.html">ALL POSTS</a>
+        </div>
+        <ul class="log-list" id="log-list"><li class="loading">LOADING…</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <noscript><p style="padding:1rem;text-align:center;color:#94A3B8">このサイトの表示にはJavaScriptが必要です。</p></noscript>
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/works.js" defer></script>
+  <script src="js/blog.js" defer></script>
+</body>
+</html>
