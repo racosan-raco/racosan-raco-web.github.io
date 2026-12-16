@@ -56,5 +56,98 @@
     "youtubeUrl": "https://youtu.be/FbKnm8cyFHI",
     "overview": "与えられた問題に答えながらプログラミングを学ぶツールです。\nステージをクリアしていくごとに学園が発展します。",
     "purpose": "JavaScriptの学習をサポートするために何か考えたいと思い、ゲーム感覚で学べるツールを用意しました。"
+  },
+  {
+    "id": "chiri-quest",
+    "title": "Chiri-Quest",
+    "titleJa": "チリ・クエスト",
+    "category": "games",
+    "genre": "education",
+    "description": "中学地理・歴史をゲームを通じて学べるアプリ。",
+    "thumbnail": "assets/images/games/chiri-quest.webp",
+    "status": "published",
+    "technologies": [
+      "JavaScript",
+      "html",
+      "css"
+    ],
+    "createdAt": "2026-12-16",
+    "playUrl": "https://racosan-raco.github.io/Chiri-Quest/",
+    "githubUrl": "",
+    "detailUrl": "works/chiri-quest.html",
+    "featured": false,
+    "overview": "中学地理・歴史を学べるアプリです。\n問題に答えることでモンスターを退治し、キャラクターを強化できます。",
+    "purpose": "地理をゲームをしながら学べるようにと思い、作りました。",
+    "screenshots": [
+      {
+        "src": "assets/images/games/chiri-quest-smxpfr7uy0.webp",
+        "caption": "問題画面"
+      }
+    ],
+    "roadmap": [
+      "タイトルはチリ・クエストですが、歴史も追加してあります。",
+      "今は対象学年が中1のみですが、中1～3の地歴公を網羅出来たらと考えています。"
+    ]
+  },
+  {
+    "id": "wakawaka",
+    "title": "wakawaka",
+    "titleJa": "貴族は和歌がわからない",
+    "category": "games",
+    "genre": "education",
+    "description": "高校古文の和歌を学べるアプリ",
+    "thumbnail": "assets/images/games/wakawaka.webp",
+    "status": "published",
+    "technologies": [
+      "JavaScript",
+      "html",
+      "css"
+    ],
+    "createdAt": "2026-12-16",
+    "playUrl": "https://racosan-raco.github.io/waka-game/",
+    "githubUrl": "",
+    "detailUrl": "works/wakawaka.html",
+    "featured": true,
+    "youtubeUrl": "https://youtu.be/ua-9hMRaRMM",
+    "overview": "高校古文の文法を和歌を通じて学べるアプリです。\n問題に答えることで和歌が完成していきます。",
+    "purpose": "古文の文法が苦手な方が少しでも興味を持って古文に取り組めるようにと思い、制作しました。",
+    "screenshots": [
+      {
+        "src": "assets/images/games/wakawaka-smxpfvjpc0.webp",
+        "caption": "問題画面"
+      }
+    ],
+    "highlights": [
+      "古文の重要な文法である敬語に関しては別途項目を設けて演習できるようにしてあります。"
+    ]
+  },
+  {
+    "id": "sekaishi-trolley-adventure",
+    "title": "Sekaishi-trolley-Adventure",
+    "titleJa": "世界史トロッコアドベンチャー-2択クイズ",
+    "category": "games",
+    "genre": "education",
+    "description": "世界史の2択クイズを答える学習アプリ",
+    "thumbnail": "assets/images/games/sekaishi-trolley-adventure.webp",
+    "status": "published",
+    "technologies": [
+      "JavaScript",
+      "html",
+      "css"
+    ],
+    "createdAt": "2026-12-16",
+    "playUrl": "https://racosan-raco.github.io/sekaishi-quiz/",
+    "githubUrl": "",
+    "detailUrl": "works/sekaishi-trolley-adventure.html",
+    "featured": false,
+    "youtubeUrl": "https://youtu.be/fGXUPqSfP0M",
+    "overview": "世界史を2択クイズで学ぶアプリ。\n問題に連続で正解できると高得点。\n5つのテーマから各テーマ最大5問出題され、最大25問に挑戦できます。",
+    "purpose": "世界史を短時間で学ぶための学習補助を目的として制作しました。",
+    "screenshots": [
+      {
+        "src": "assets/images/games/sekaishi-trolley-adventure-smxpg1asy0.webp",
+        "caption": "問題画面"
+      }
+    ]
   }
 ]
