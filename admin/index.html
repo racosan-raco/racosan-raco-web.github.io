@@ -43,6 +43,7 @@
       <div class="adm-tabs" role="tablist">
         <button type="button" role="tab" data-tab="works" aria-selected="true">WORKS <small>作品</small></button>
         <button type="button" role="tab" data-tab="posts" aria-selected="false">BLOG <small>記事</small></button>
+        <button type="button" role="tab" data-tab="site" aria-selected="false">SITE <small>ABOUT・CONTACT等</small></button>
       </div>
 
       <!-- 一覧 -->
@@ -73,7 +74,10 @@
               <label class="fld fld--check"><input id="w-featured" type="checkbox"><span>HOMEの「おすすめ作品」に表示する（最大3件）</span></label>
             </div>
             <label class="fld"><span>一覧用の短い説明<em>必須</em></span><input id="w-description" maxlength="100" placeholder="画像を使った世界史学習クイズゲーム。"><small>カードに表示される1〜2文（100字以内）。</small></label>
-            <label class="fld"><span>使用技術</span><input id="w-technologies" placeholder="JavaScript, HTML, CSS"><small>カンマ区切り。実際に使った技術だけ書いてください。</small></label>
+            <div class="fld"><span id="w-tech-label">使用技術</span>
+              <div class="tech-pick" id="w-tech" role="group" aria-labelledby="w-tech-label"></div>
+              <div class="tech-add"><input id="w-tech-new" placeholder="一覧にない技術名を入力" maxlength="30" aria-label="一覧にない技術名"><button type="button" class="btn btn--ghost adm-sm" id="w-tech-add">＋ 追加</button></div>
+              <small>実際に使った技術にチェックしてください。一覧にないものは下から追加できます（追加した技術は次回から一覧に並びます）。</small></div>
           </fieldset>
 
           <fieldset><legend>リンク</legend>
@@ -142,6 +146,43 @@ https://example.com （URLだけでもリンクになります）
             </div>
           </fieldset>
           <div class="adm-actions"><button type="submit" class="btn btn--primary" id="post-save">保存する</button><button type="button" class="btn btn--ghost" data-back>キャンセル</button></div>
+        </form>
+      </div>
+
+      <!-- サイト設定（ABOUT / CONTACT / リンク / HOMEの紹介文） -->
+      <div id="view-site" hidden>
+        <form id="site-form" class="adm-card" novalidate>
+          <div class="adm-form-head"><h2>サイト設定</h2></div>
+          <p class="adm-note">ABOUT・CONTACT・HOME の紹介文と、リンク先を編集します。最初に入っている文章は<strong>ひな形</strong>なので、ご自身の内容に書き換えてください。</p>
+          <ul class="adm-errors" id="site-errors" hidden></ul>
+
+          <fieldset><legend>リンク <small>（フッター・CONTACT・ABOUT・HOMEに反映。空ならそのリンクは表示されません）</small></legend>
+            <div class="adm-grid">
+              <label class="fld"><span>メールアドレス</span><input id="s-email" type="email" placeholder="you@example.com"></label>
+              <label class="fld"><span>GitHub のURL</span><input id="s-github" type="url" placeholder="https://github.com/あなたのID"></label>
+              <label class="fld"><span>X（Twitter）のURL</span><input id="s-x" type="url" placeholder="https://x.com/あなたのID"></label>
+            </div>
+          </fieldset>
+
+          <fieldset><legend>ABOUT（プロフィール）</legend>
+            <label class="fld"><span>自己紹介（ひとこと・太字で大きく表示）</span><textarea id="s-about-lead" rows="2"></textarea></label>
+            <label class="fld"><span>自己紹介（本文）</span><textarea id="s-about-profile" rows="4"></textarea><small>空行で段落が分かれます。</small></label>
+            <label class="fld"><span>制作活動の目的</span><textarea id="s-about-purpose" rows="4"></textarea></label>
+            <label class="fld"><span>使用技術</span><textarea id="s-about-tech" rows="5"></textarea><small>1行に1つ（またはカンマ区切り）。<strong>実際に使った技術だけ</strong>を書いてください。空にすると、この項目はページから消えます。</small></label>
+            <label class="fld"><span>制作方針</span><textarea id="s-about-policies" rows="4"></textarea><small>1行に1項目。空にすると、この項目はページから消えます。</small></label>
+          </fieldset>
+
+          <fieldset><legend>HOME の「ABOUT」欄</legend>
+            <label class="fld"><span>メッセージ（大きく表示）</span><textarea id="s-home-statement" rows="2"></textarea></label>
+            <label class="fld"><span>補足文</span><textarea id="s-home-text" rows="3"></textarea></label>
+          </fieldset>
+
+          <fieldset><legend>CONTACT</legend>
+            <label class="fld"><span>ページ上部の説明文</span><input id="s-contact-intro"></label>
+            <label class="fld"><span>注意書き（カードの下）</span><input id="s-contact-note"></label>
+          </fieldset>
+
+          <div class="adm-actions"><button type="submit" class="btn btn--primary" id="site-save">保存する</button><button type="button" class="btn btn--ghost" id="site-reset">変更を取り消す</button></div>
         </form>
       </div>
 

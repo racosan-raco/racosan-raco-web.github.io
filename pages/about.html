@@ -24,57 +24,45 @@
         </div>
       </section>
       <div class="container">
-        <!-- ★ 以下の文章はひな形です。ご自身の言葉に書き換えてください。 -->
-        <section class="prose-section reveal">
-          <h2 class="prose-section__title" data-no="01">PROFILE<small>個人クリエイターとして</small></h2>
+        <!-- 文章は管理画面(admin/)の「SITE」タブで編集します（data/site.json）。 -->
+        <div class="prose-list">
+        <section class="prose-section reveal" data-site-section>
+          <h2 class="prose-section__title">PROFILE<small>個人クリエイターとして</small></h2>
           <div class="prose">
-            <p class="lead">個人クリエイターとして、ゲームやWebアプリケーションを企画から実装・公開まで一人で制作しています。</p>
-            <p>思いついたアイデアを、実際に触れて体験できる形にすることを大切にしています。</p>
+            <p class="lead" data-site-text="about.lead"></p>
+            <div data-site-paras="about.profile"></div>
           </div>
         </section>
-        <section class="prose-section reveal">
-          <h2 class="prose-section__title" data-no="02">PURPOSE<small>制作活動の目的</small></h2>
-          <div class="prose">
-            <p>作ることを通じて技術を磨き、その過程と成果物を公開すること。そして、訪れた人が楽しんだり、学んだりできる作品を増やしていくことを目的としています。</p>
-          </div>
+        <section class="prose-section reveal" data-site-section>
+          <h2 class="prose-section__title">PURPOSE<small>制作活動の目的</small></h2>
+          <div class="prose" data-site-paras="about.purpose"></div>
         </section>
-        <section class="prose-section reveal">
-          <h2 class="prose-section__title" data-no="03">TECHNOLOGIES<small>使用技術</small></h2>
+        <section class="prose-section reveal" data-site-section>
+          <h2 class="prose-section__title">TECHNOLOGIES<small>使用技術</small></h2>
           <div class="prose" style="max-width:none">
-            <!-- ★ 実際に使用した技術のみを残し、それ以外の行は削除してください。 -->
-            <ul class="tech-grid">
-              <li class="tech-item">Java</li>
-              <li class="tech-item">JavaScript</li>
-              <li class="tech-item">HTML</li>
-              <li class="tech-item">CSS</li>
-              <li class="tech-item">React</li>
-              <li class="tech-item">Spring Boot</li>
-              <li class="tech-item">Git / GitHub</li>
-            </ul>
+            <ul class="tech-grid" data-site-list="about.technologies" data-item-class="tech-item"></ul>
           </div>
         </section>
-        <section class="prose-section reveal">
-          <h2 class="prose-section__title" data-no="04">POLICY<small>制作方針</small></h2>
+        <section class="prose-section reveal" data-site-section>
+          <h2 class="prose-section__title">POLICY<small>制作方針</small></h2>
           <div class="prose" style="max-width:none">
-            <ol class="principles">
-              <li>遊んでもらえる・使ってもらえる状態まで仕上げて公開する。</li>
-              <li>作品ごとに、制作の目的と工夫した点を言葉にして残す。</li>
-              <li>画像・音楽・フォントなどの権利を確認し、安全に公開する。</li>
-            </ol>
+            <ol class="principles" data-site-list="about.policies"></ol>
           </div>
         </section>
         <section class="prose-section reveal">
-          <h2 class="prose-section__title" data-no="05">LINKS<small>リンク</small></h2>
+          <h2 class="prose-section__title" >LINKS<small>リンク</small></h2>
           <div class="prose">
             <p><a class="btn btn--ghost" href="#" data-site-link="github" hidden>GitHub を見る</a></p>
             <p><a class="btn btn--ghost" href="contact.html">CONTACT</a></p>
           </div>
         </section>
+        </div>
       </div>
   </main>
   <footer id="site-footer"></footer>
   <noscript><p style="padding:1rem;text-align:center;color:#94A3B8">このサイトの表示にはJavaScriptが必要です。</p></noscript>
   <script src="../js/main.js" defer></script>
   <script src="../js/navigation.js" defer></script>
+  <script src="../js/site.js" defer></script>
 </body>
 </html>

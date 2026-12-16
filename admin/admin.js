@@ -10,8 +10,10 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-  var state = { root: null, works: [], posts: [], changes: new Map(), log: [], tab: 'works', editing: null, thumb: null, main: null, shots: [], pthumb: null };
+  var state = { root: null, works: [], posts: [], site: {}, changes: new Map(), log: [], tab: 'works', editing: null, thumb: null, main: null, shots: [], pthumb: null };
   var ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  /* 使用技術のチェックボタン候補（よく使われるもの）。ABOUTの使用技術・過去作品で使った技術も自動で候補に加わります */
+  var TECH_PRESETS = ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'Java', 'Python', 'C#', 'C++', 'PHP', 'React', 'Vue.js', 'Node.js', 'Spring Boot', 'Unity', 'Godot', 'Three.js', 'Canvas', 'WebGL', 'Phaser', 'SQL', 'Firebase', 'Git / GitHub'];
   var PROTECTED = /^assets\/images\/(hero\/|placeholder)/;
 
   /* ---------- UI helpers ---------- */
@@ -21,7 +23,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, err ? 6000 : 3200);
   }
   function showView(name) {
-    ['list', 'work', 'post'].forEach(function (v) { $('#view-' + v).hidden = v !== name; });
+    ['list', 'work', 'post', 'site'].forEach(function (v) { $('#view-' + v).hidden = v !== name; });
     window.scrollTo(0, 0);
   }
   function today() { return new Date().toLocaleDateString('sv-SE'); }
@@ -99,6 +101,7 @@
     }
     try {
       state.works = JSON.parse(await readText('data/works.json'));
+      state.site = (await exists('data/site.json')) ? JSON.parse(await readText('data/site.json')) : {};
       state.posts = (await exists('data/posts.json')) ? JSON.parse(await readText('data/posts.json')) : [];
       if (!Array.isArray(state.works) || !Array.isArray(state.posts)) throw new Error('配列ではありません');
     } catch (e) { state.root = null; gateMsg('JSONを読み込めませんでした（' + e.message + '）。'); return false; }
@@ -160,6 +163,7 @@
   function switchTab(tab) {
     state.tab = tab;
     $$('.adm-tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tab)); });
+    if (tab === 'site') { openSite(); return; }
     showView('list'); renderList();
   }
   function chip(t, c) { return h('span', { class: 'chip' + (c ? ' ' + c : ''), text: t }); }
@@ -207,6 +211,32 @@
     $(clearSel).addEventListener('click', function () { state[key] = null; $(inputSel).value = ''; $(prevSel).hidden = true; });
   }
 
+  /* ---------- 使用技術（チェックボタン） ---------- */
+  function techOptions(selected) {
+    var seen = {}, out = [];
+    [].concat(TECH_PRESETS, (state.site && state.site.about && state.site.about.technologies) || [],
+      state.works.reduce(function (a, w) { return a.concat(w.technologies || []); }, []), selected || []).forEach(function (t) {
+      t = String(t).trim(); var k = t.toLowerCase(); if (t && !seen[k]) { seen[k] = 1; out.push(t); }
+    });
+    return out;
+  }
+  function techChip(name, checked) {
+    var cb = h('input', { type: 'checkbox', value: name }); cb.checked = !!checked;
+    return h('label', { class: 'tech-opt' }, [cb, h('span', { text: name })]);
+  }
+  function renderTech(selected) {
+    var box = $('#w-tech'), sel = (selected || []).map(function (s) { return String(s).toLowerCase(); }); box.textContent = '';
+    techOptions(selected).forEach(function (t) { box.appendChild(techChip(t, sel.indexOf(t.toLowerCase()) >= 0)); });
+    $('#w-tech-new').value = '';
+  }
+  function selectedTech() { return $$('#w-tech input:checked').map(function (i) { return i.value; }); }
+  function addTech() {
+    var inp = $('#w-tech-new'), name = inp.value.trim().replace(/[,、，]/g, ' '); if (!name) return;
+    var found = $$('#w-tech input').filter(function (i) { return i.value.toLowerCase() === name.toLowerCase(); })[0];
+    if (found) found.checked = true; else $('#w-tech').appendChild(techChip(name, true));
+    inp.value = ''; inp.focus();
+  }
+
   function openWork(w) {
     state.editing = w || null; state.thumb = null; state.main = null; state.shots = [];
     fillSelect($('#w-category'), CFG.categories, w ? w.category : 'games'); refreshGenres(false);
@@ -217,7 +247,7 @@
     var v = w || {};
     $('#w-title').value = v.title || ''; $('#w-titleJa').value = v.titleJa || ''; $('#w-id').value = v.id || ''; $('#w-id').readOnly = !!w; delete $('#w-id').dataset.touched;
     $('#w-createdAt').value = v.createdAt || today(); $('#w-featured').checked = !!v.featured; $('#w-description').value = v.description || '';
-    $('#w-technologies').value = (v.technologies || []).join(', '); $('#w-playUrl').value = v.playUrl || ''; $('#w-youtubeUrl').value = v.youtubeUrl || ''; $('#w-githubUrl').value = v.githubUrl || '';
+    renderTech(v.technologies || []); $('#w-playUrl').value = v.playUrl || ''; $('#w-youtubeUrl').value = v.youtubeUrl || ''; $('#w-githubUrl').value = v.githubUrl || '';
     $('#w-overview').value = v.overview || ''; $('#w-purpose').value = v.purpose || '';
     $('#w-features').value = (v.features || []).join('\n'); $('#w-highlights').value = (v.highlights || []).join('\n'); $('#w-roadmap').value = (v.roadmap || []).join('\n');
     $('#w-thumb').value = ''; $('#w-main').value = ''; $('#w-shots').value = '';
@@ -266,7 +296,7 @@
       }
       var item = {
         id: v.id, title: v.title, titleJa: v.titleJa, category: v.category, genre: v.genre, description: v.description, thumbnail: thumb, status: v.status,
-        technologies: $('#w-technologies').value.split(/[,、，]/).map(function (x) { return x.trim(); }).filter(Boolean),
+        technologies: selectedTech(),
         createdAt: v.createdAt, playUrl: v.playUrl, githubUrl: v.githubUrl, detailUrl: 'works/' + v.id + '.html', featured: $('#w-featured').checked
       };
       var opt = { youtubeUrl: v.youtubeUrl, overview: $('#w-overview').value.trim(), purpose: $('#w-purpose').value.trim(), features: lines($('#w-features').value), screenshots: shots, highlights: lines($('#w-highlights').value), roadmap: lines($('#w-roadmap').value), mainImage: main };
@@ -396,6 +426,41 @@
     } catch (e) { toast('画像の挿入に失敗しました: ' + e.message, true); }
   }
 
+  /* ---------- サイト設定（ABOUT / CONTACT / リンク / HOME） ---------- */
+  function g(path) { var v = path.split('.').reduce(function (a, k) { return a && a[k] !== undefined ? a[k] : undefined; }, state.site); return v === undefined ? '' : v; }
+  function openSite() {
+    $('#site-errors').hidden = true;
+    $('#s-email').value = g('email'); $('#s-github').value = g('github'); $('#s-x').value = g('x');
+    $('#s-about-lead').value = g('about.lead'); $('#s-about-profile').value = g('about.profile'); $('#s-about-purpose').value = g('about.purpose');
+    $('#s-about-tech').value = [].concat(g('about.technologies') || []).join('\n'); $('#s-about-policies').value = [].concat(g('about.policies') || []).join('\n');
+    $('#s-home-statement').value = g('home.statement'); $('#s-home-text').value = g('home.text');
+    $('#s-contact-intro').value = g('contact.intro'); $('#s-contact-note').value = g('contact.note');
+    showView('site');
+  }
+  async function saveSite(ev) {
+    ev.preventDefault();
+    var v = { email: $('#s-email').value.trim(), github: $('#s-github').value.trim(), x: $('#s-x').value.trim() }, errs = [];
+    if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errs.push('メールアドレスの形式が正しくありません。');
+    if (v.github && !/^https?:\/\/[^\s]+$/i.test(v.github)) errs.push('GitHubのURLは http:// または https:// で始めてください。');
+    if (v.x && !/^https?:\/\/[^\s]+$/i.test(v.x)) errs.push('XのURLは http:// または https:// で始めてください。');
+    showErrors('#site-errors', errs); if (errs.length) return;
+    var btn = $('#site-save'); btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      var old = state.site || {};
+      var out = Object.assign({}, old, { github: v.github, email: v.email, x: v.x });
+      out.home = Object.assign({}, old.home, { statement: $('#s-home-statement').value.trim(), text: $('#s-home-text').value.trim() });
+      out.about = Object.assign({}, old.about, {
+        lead: $('#s-about-lead').value.trim(), profile: $('#s-about-profile').value.replace(/\r\n?/g, '\n').trim(), purpose: $('#s-about-purpose').value.replace(/\r\n?/g, '\n').trim(),
+        technologies: $('#s-about-tech').value.split(/[\n,、，]/).map(function (x) { return x.trim(); }).filter(Boolean), policies: lines($('#s-about-policies').value)
+      });
+      out.contact = Object.assign({}, old.contact, { intro: $('#s-contact-intro').value.trim(), note: $('#s-contact-note').value.trim() });
+      await writeFile('data/site.json', JSON.stringify(out, null, 2) + '\n');
+      state.site = out; state.log.push('サイト設定を更新');
+      renderChanges(); toast('保存しました。下の一覧のファイルをコミットしてください。'); $('#changes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { console.error(e); toast('保存に失敗しました: ' + e.message, true); }
+    finally { btn.disabled = false; btn.textContent = '保存する'; }
+  }
+
   /* ---------- リンク挿入 ---------- */
   function openLinkDialog() {
     var ta = $('#p-body'), sel = ta.value.slice(ta.selectionStart, ta.selectionEnd);
@@ -419,12 +484,15 @@
     $$('.adm-tabs button').forEach(function (b) { b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); }); });
     $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { showView('list'); }); });
     $('#btn-new').addEventListener('click', function () { state.tab === 'works' ? openWork(null) : openPost(null); });
+    $('#w-tech-add').addEventListener('click', addTech);
+    $('#w-tech-new').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addTech(); } });
     $('#w-category').addEventListener('change', function () { refreshGenres(false); });
     $('#w-title').addEventListener('input', function () { if (!$('#w-id').readOnly && !$('#w-id').dataset.touched) $('#w-id').value = slugify($('#w-title').value); });
     $('#w-id').addEventListener('input', function () { $('#w-id').dataset.touched = '1'; });
     $('#p-title').addEventListener('input', function () { /* 記事IDは日本語タイトルから自動生成できないため手入力 */ });
     bindPick('#w-thumb', '#w-thumb-prev', '#w-thumb-clear', 'thumb'); bindPick('#w-main', '#w-main-prev', '#w-main-clear', 'main'); bindPick('#p-thumb', '#p-thumb-prev', '#p-thumb-clear', 'pthumb');
     $('#w-shots').addEventListener('change', function (e) { Array.prototype.forEach.call(e.target.files, function (f) { state.shots.push({ file: f, url: URL.createObjectURL(f), caption: '' }); }); e.target.value = ''; renderShots(); });
+    $('#site-form').addEventListener('submit', saveSite); $('#site-reset').addEventListener('click', openSite);
     $('#work-form').addEventListener('submit', saveWork); $('#post-form').addEventListener('submit', savePost);
     $('#p-body').addEventListener('input', updatePreview);
     $('#p-date').addEventListener('change', autoPostId); $('#p-date').addEventListener('input', autoPostId);

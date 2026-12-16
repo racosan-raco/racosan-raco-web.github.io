@@ -59,7 +59,9 @@
 .prose-section:last-child { border-bottom: 0; }
 .prose-section__title { font-family: var(--font-display); font-weight: 800; letter-spacing: .1em; font-size: 1.2rem; }
 .prose-section__title small { display: block; margin-top: .3rem; font-family: var(--font-sans); font-weight: 500; letter-spacing: .02em; font-size: .8rem; color: var(--color-text-sub); }
-.prose-section__title::before { content: attr(data-no); display: block; font-family: var(--font-mono); font-size: .75rem; color: var(--color-accent-2); font-weight: 400; margin-bottom: .4rem; }
+.prose-list { counter-reset: ps; }
+.prose-section { counter-increment: ps; }
+.prose-section__title::before { content: counter(ps, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: .75rem; color: var(--color-accent-2); font-weight: 400; margin-bottom: .4rem; }
 .prose { max-width: 44rem; color: #cbd5e1; }
 .prose .lead { font-size: 1.2rem; font-weight: 700; color: var(--color-text); line-height: 1.8; }
 .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }

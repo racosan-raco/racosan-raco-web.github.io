@@ -1,16 +1,14 @@
 /* ==========================================================================
    main.js — サイト共通設定・ユーティリティ・共通UI
-   ★ 自分のリンク情報は下の SITE だけ編集してください。
-   空文字のままなら、そのリンクは自動的に非表示（または「準備中」表示）になります。
+   ★ GitHub / メール / X のリンクや ABOUT・CONTACT の文章は、管理画面(admin/)の「SITE」タブで編集します
+     （保存先: data/site.json）。リンクが空のままなら、自動的に非表示（または「準備中」表示）になります。
    ========================================================================== */
 (function () {
   'use strict';
 
   var SITE = {
     name: 'DIGITAL PLAYGROUND',
-    github: '',   // 例: 'https://github.com/your-id'
-    email: '',    // 例: 'you@example.com'
-    x: ''         // 例: 'https://x.com/your-id'（不要なら空のまま）
+    github: '', email: '', x: ''   // data/site.json の値で上書きされます
   };
 
   var body = document.body;
@@ -94,5 +92,13 @@
     update();
   }
 
-  window.DP = { SITE: SITE, ROOT: ROOT, h: h, asset: asset, img: img, external: external, isSafeUrl: isSafeUrl, formatDate: formatDate, fetchJSON: fetchJSON, observeReveal: observeReveal, applySiteLinks: applySiteLinks, initToTop: initToTop };
+  /* data/site.json を読み込み、SITE に反映。読めなくてもサイトは動作する */
+  var siteData = {};
+  var siteReady = fetchJSON('data/site.json').then(function (j) {
+    siteData = (j && typeof j === 'object') ? j : {};
+    ['github', 'email', 'x'].forEach(function (k) { if (typeof siteData[k] === 'string') SITE[k] = siteData[k].trim(); });
+    return siteData;
+  }).catch(function () { return siteData; });
+
+  window.DP = { siteReady: siteReady,  SITE: SITE, ROOT: ROOT, h: h, asset: asset, img: img, external: external, isSafeUrl: isSafeUrl, formatDate: formatDate, fetchJSON: fetchJSON, observeReveal: observeReveal, applySiteLinks: applySiteLinks, initToTop: initToTop };
 })();

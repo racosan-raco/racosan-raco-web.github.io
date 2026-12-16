@@ -24,19 +24,16 @@ python3 -m http.server 8000
 # → http://localhost:8000/ を開く
 ```
 
-## 2. 最初に設定すること（リンク情報）
+## 2. 最初に設定すること（リンク・ABOUT・CONTACT）
 
-`js/main.js` の先頭にある `SITE` に、自分のURLを入れます。**空のままなら、そのリンクは自動で非表示（CONTACTでは「準備中」）になる**ので、リンク切れにはなりません。
+管理画面（次の章）の **SITE タブ** で編集します。ファイルを直接触る必要はありません。
 
-```js
-var SITE = {
-  name: 'DIGITAL PLAYGROUND',
-  github: 'https://github.com/あなたのID',
-  email: 'you@example.com',
-  x: ''   // 不要なら空
-};
-```
-`pages/about.html` の「使用技術」「プロフィール文」「制作方針」はひな形です。**実際に使った技術だけを残し**、自分の言葉に書き換えてください。
+- **リンク**: メールアドレス・GitHub・X のURL。空のものは自動で非表示（CONTACT では「準備中」）になるので、リンク切れにはなりません。
+- **ABOUT**: 自己紹介、制作活動の目的、**使用技術**、制作方針。使用技術・制作方針は空にすると、その項目ごとページから消えます。
+- **HOME の ABOUT 欄**: トップページのメッセージと補足文。
+- **CONTACT**: ページ上部の説明文と注意書き。
+
+最初に入っている文章・使用技術（Java / React / Spring Boot など）は**ひな形**です。**実際に使った技術だけ**を残し、ご自身の言葉に書き換えてください。保存先は `data/site.json` です。
 
 ## 3. 管理画面で作品・記事を登録・編集・削除する（おすすめ）
 
@@ -51,6 +48,7 @@ JSON や HTML を手で編集せず、**フォームの入力だけ**で運用�
 ### 作品を追加・編集・削除
 - **WORKS** タブ → 「＋ 作品を登録」。必須項目（赤紫のラベル）を入力し、画像を選んで「保存する」。
   - **カテゴリ**（GAMES / APPLICATIONS / EXPERIMENTS）と**ジャンル**はここで選びます。公開サイトの **PRODUCTS** ページで、この分類どおりに絞り込み表示されます。
+  - **使用技術**はチェックボタンで選びます。一覧にない技術は「＋ 追加」で足せます（追加した技術は次回から一覧に並びます）。
   - **YouTube動画URL** を貼ると、詳細ページに動画が埋め込まれます（クリックで再生。`youtu.be/…` や `youtube.com/watch?v=…` に対応）。
   - 作品ID・JSON・詳細ページ（`works/作品ID.html`）・画像は**自動で作成**されます。
   - 画像はどんなサイズでも選べます（16:9に切り抜き、WebPに自動変換・圧縮して保存）。
@@ -180,8 +178,8 @@ digital-playground/
 ├── blog/                      ブログ記事（_template.html をコピーして追加）
 ├── admin/                     管理画面（フォームで作品・記事を管理）
 ├── css/   variables(色・余白) / common / home / gallery / detail
-├── js/    main(設定・共通) / navigation(ヘッダー・フッター) / works(作品) / blog(記事)
-├── data/  works.json / posts.json
+├── js/    main(共通) / navigation(ヘッダー・フッター) / works(作品) / blog(記事) / site(ABOUT・CONTACT)
+├── data/  works.json / posts.json / site.json
 └── assets/ images/(hero, games, applications, experiments, blog) / icons/
 ```
 - 色は `css/variables.css` の CSS 変数だけで一元管理。
@@ -190,6 +188,7 @@ digital-playground/
 ## 8. 設計書からの追加・補足事項
 - **GAMES / APPLICATIONS / EXPERIMENTS の3ページを `PRODUCTS` に統合**（ご要望による変更）。作品の登録時カテゴリで分類し、PRODUCTSページでカテゴリ→ジャンルの順に絞り込めます。HOMEからは `pages/products.html?category=games` のようにカテゴリ別へ直リンクしています。
 - **ブログのカテゴリ欄を廃止**（ご要望による変更）。記事IDは投稿日（`YYYYMMDD`）。
+- `data/site.json` と `js/site.js` を追加（ABOUT・CONTACT・リンクを管理画面から編集するため）。
 - `admin/`（管理画面）を追加。ローカルのフォルダへ書き込むだけで、サーバー・外部サービス・APIは使いません（設計書の制約内）。
 - `data/posts.json`・`js/blog.js`・`blog/` を追加（ブログ一覧とHOMEの制作記録をJSON管理にするため。記事本文は設計書どおり静的HTML）。
 - `works.json` に任意項目（`overview` `purpose` `features` `screenshots` `highlights` `roadmap` `mainImage` `sample`）を追加。基本形式は設計書のままです。

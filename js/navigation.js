@@ -67,5 +67,6 @@
   }
 
   renderHeader(); renderFooter();
-  DP.applySiteLinks(); DP.initToTop(); DP.observeReveal();
+  DP.initToTop(); DP.observeReveal();
+  DP.siteReady.then(function () { DP.applySiteLinks(); });
 })();
