@@ -17,7 +17,7 @@
     "playUrl": "https://racosan-raco.github.io/CodeAcademia/",
     "githubUrl": "",
     "detailUrl": "works/codeacademia.html",
-    "featured": false,
+    "featured": true,
     "youtubeUrl": "https://youtu.be/FbKnm8cyFHI",
     "overview": "与えられた問題に答えながらプログラミングを学ぶツールです。\nステージをクリアしていくごとに学園が発展します。",
     "purpose": "JavaScriptの学習をサポートするために何か考えたいと思い、ゲーム感覚で学べるツールを用意しました。"
@@ -112,6 +112,35 @@
     "screenshots": [
       {
         "src": "assets/images/games/sekaishi-trolley-adventure-smxpg1asy0.webp",
+        "caption": "問題画面"
+      }
+    ]
+  },
+  {
+    "id": "keigo-shinan",
+    "title": "keigo-shinan",
+    "titleJa": "敬語指南 放蕩公達の出世譚",
+    "category": "games",
+    "genre": "education",
+    "description": "古文の敬語を学ぶ学習アプリ",
+    "thumbnail": "assets/images/games/keigo-shinan.webp",
+    "status": "published",
+    "technologies": [
+      "JavaScript",
+      "html",
+      "css"
+    ],
+    "createdAt": "2026-12-16",
+    "playUrl": "https://racosan-raco.github.io/keigo-shinan/",
+    "githubUrl": "",
+    "detailUrl": "works/keigo-shinan.html",
+    "featured": false,
+    "youtubeUrl": "https://youtu.be/z97ov355t6A",
+    "overview": "古文の重要文法である敬語を学習するためのアプリ。\n問題条件に従って適切な語句を考えて回答できます。\n評判がゼロになるとゲームオーバーです。",
+    "purpose": "苦手とする人が多い敬語の文法の学習の手助けになればいいと思って制作しました。",
+    "screenshots": [
+      {
+        "src": "assets/images/games/keigo-shinan-smxpgeaja0.webp",
         "caption": "問題画面"
       }
     ]
