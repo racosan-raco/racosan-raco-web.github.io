@@ -8,19 +8,53 @@
     "description": "画像を使った世界史学習クイズゲーム。",
     "thumbnail": "assets/images/games/world-history.jpg",
     "status": "published",
-    "technologies": ["JavaScript", "HTML", "CSS"],
+    "technologies": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
     "createdAt": "2026-12-15",
     "playUrl": "",
     "githubUrl": "",
     "detailUrl": "works/world-history-quiz.html",
     "featured": true,
-
     "sample": true,
     "overview": "【サンプル】作品の概要をここに記入します。どんな作品か、遊び方・使い方を2〜4文で説明します。",
     "purpose": "【サンプル】なぜこの作品を作ったのか、解決したい課題や作りたかった体験を記入します。",
-    "features": ["【サンプル】主な機能その1", "【サンプル】主な機能その2", "【サンプル】主な機能その3"],
+    "features": [
+      "【サンプル】主な機能その1",
+      "【サンプル】主な機能その2",
+      "【サンプル】主な機能その3"
+    ],
     "screenshots": [],
-    "highlights": ["【サンプル】実装で工夫した点を記入します。"],
-    "roadmap": ["【サンプル】今後の改善予定を記入します。"]
+    "highlights": [
+      "【サンプル】実装で工夫した点を記入します。"
+    ],
+    "roadmap": [
+      "【サンプル】今後の改善予定を記入します。"
+    ]
+  },
+  {
+    "id": "codeacademia",
+    "title": "CodeAcademia",
+    "titleJa": "コード・アカデミア",
+    "category": "games",
+    "genre": "programming",
+    "description": "遊びながらJavaScriptを学べるアプリ。",
+    "thumbnail": "assets/images/games/codeacademia.webp",
+    "status": "published",
+    "technologies": [
+      "JavaScript",
+      "html",
+      "css"
+    ],
+    "createdAt": "2026-12-16",
+    "playUrl": "https://racosan-raco.github.io/CodeAcademia/",
+    "githubUrl": "",
+    "detailUrl": "works/codeacademia.html",
+    "featured": false,
+    "youtubeUrl": "https://youtu.be/FbKnm8cyFHI",
+    "overview": "与えられた問題に答えながらプログラミングを学ぶツールです。\nステージをクリアしていくごとに学園が発展します。",
+    "purpose": "JavaScriptの学習をサポートするために何か考えたいと思い、ゲーム感覚で学べるツールを用意しました。"
   }
 ]
